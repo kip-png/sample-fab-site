@@ -3,310 +3,284 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#090b0f" />
+  <meta name="theme-color" content="#0d0f12" />
   <title>Redstone Custom Metalworks | CNC Plasma, TIG Welding &amp; Fabrication, Huntsville AL</title>
-  <meta name="description" content="Sample portfolio website for a fictitious Huntsville custom metal fabrication shop: instant ballpark job estimator and human-approved shop-desk quote workflow." />
+  <meta name="description" content="Sample scroll-driven website for a fictitious Huntsville custom metal fabrication shop: photographic scroll journey, instant ballpark job estimator, and human-approved shop-desk quote workflow." />
+  <link rel="stylesheet" href="assets/engine/scrollcraft.css" />
   <style>
     :root {
-      --bg: #090b0f;
-      --elev: #11151d;
-      --glass: rgba(17, 21, 29, 0.78);
-      --ink: #f3f5f8;
-      --soft: #99a5b6;
-      --dim: #687588;
-      --amber: #f59e0b;
-      --amber-bright: #fbbf24;
-      --amber-tint: rgba(245, 158, 11, 0.14);
-      --ink-dark: #090b0f;
-      --line: rgba(226, 232, 240, 0.13);
-      --line-strong: rgba(226, 232, 240, 0.28);
-      --edge: clamp(20px, 5vw, 68px);
-      --wrap: 1280px;
-      --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+      --sc-canvas: #0d0f12;
+      --sc-surface: #151920;
+      --sc-ink: #f3f1ec;
+      --sc-ink-soft: #a4adb9;
+      --sc-accent: #e59326;
+      --sc-accent-ink: #0d0f12;
+      --sc-font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+      --sc-font-text: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --line: rgba(243, 241, 236, 0.14);
+      --line-strong: rgba(243, 241, 236, 0.28);
+      --edge: clamp(20px, 5vw, 68px);
+      --wrap: 1260px;
     }
+
     *, *::before, *::after { box-sizing: border-box; }
-    html { background: var(--bg); color: var(--ink); font-family: var(--font); scroll-behavior: smooth; overflow-x: clip; }
-    body { margin: 0; font-size: 17px; line-height: 1.55; overflow-x: clip; -webkit-font-smoothing: antialiased; }
-    h1, h2, h3, h4, p, ul, ol { margin: 0; }
-    h1, h2, h3 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; text-wrap: balance; }
-    h1 { font-size: clamp(40px, 5.4vw, 76px); }
-    h2 { font-size: clamp(28px, 3.6vw, 48px); }
-    h3 { font-size: clamp(19px, 1.8vw, 24px); letter-spacing: -0.02em; }
+    html, body { margin: 0; background: var(--sc-canvas); color: var(--sc-ink); font-family: var(--sc-font-text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p { margin: 0; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; cursor: pointer; }
-    .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--edge); }
-    .mono { font-family: var(--mono); }
+    img { display: block; max-width: 100%; }
 
-    /* Sample banner */
-    .sample-bar {
-      background: #050608;
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-      color: var(--soft);
-    }
-    .sample-bar .wrap {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px 20px; padding-block: 8px;
-    }
-    .sample-bar strong { color: var(--amber-bright); text-transform: uppercase; letter-spacing: 0.08em; font-size: 11.5px; }
-    .sample-bar a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-
-    /* Sticky glass header */
-    header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(9, 11, 15, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-    }
-    header .wrap {
-      display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 76px;
-    }
-    .logo { display: inline-flex; align-items: center; gap: 12px; }
-    .logo-mark {
-      width: 36px; height: 36px; border-radius: 9px;
-      background: linear-gradient(135deg, var(--amber), #b45309);
-      display: grid; place-items: center; color: var(--ink-dark); font-weight: 800; font-family: var(--mono); font-size: 14px;
-    }
-    .logo-text b { display: block; font-size: 17px; letter-spacing: -0.01em; line-height: 1.1; }
-    .logo-text span { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber-bright); margin-top: 2px; }
-    nav {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
-    }
-    nav a {
-      padding: 8px 15px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--soft);
-      transition: color .16s ease, background .16s ease;
-    }
-    nav a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 46px; padding: 10px 22px; border-radius: 999px; border: 1px solid transparent;
-      font-weight: 700; font-size: 14.5px; white-space: nowrap;
-      transition: transform .16s ease, background .16s ease, border-color .16s ease;
-    }
-    .btn--amber { background: var(--amber); color: var(--ink-dark); box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28); }
-    .btn--amber:hover { background: var(--amber-bright); transform: translateY(-1px); }
-    .btn--ghost { background: rgba(17, 21, 29, 0.72); color: var(--ink); border-color: var(--line-strong); }
-    .btn--ghost:hover { border-color: var(--amber); background: var(--amber-tint); }
-
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber-bright);
-      margin-bottom: 16px;
-    }
-    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--amber); }
-
-    /* Hero */
-    .hero {
-      padding: clamp(64px, 8vw, 116px) 0 clamp(60px, 7vw, 96px);
-      border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(58% 72% at 82% 16%, rgba(245, 158, 11, 0.17), transparent 68%),
-        radial-gradient(45% 55% at 14% 85%, rgba(148, 163, 184, 0.10), transparent 72%),
-        linear-gradient(rgba(226, 232, 240, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(226, 232, 240, 0.03) 1px, transparent 1px),
-        var(--bg);
-      background-size: auto, auto, 48px 48px, 48px 48px, auto;
-    }
-    .hero-grid {
-      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 5vw, 64px); align-items: end;
-    }
-    .lede { font-size: clamp(18px, 1.5vw, 21px); color: var(--soft); max-width: 56ch; margin-top: 18px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-
-    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .stat-card {
-      padding: 20px 22px; border-radius: 16px; background: var(--glass); border: 1px solid var(--line);
+    .rm-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px var(--edge);
+      background: rgba(13, 15, 18, 0.78);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
-    .stat-card strong { display: block; font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -0.03em; color: var(--ink); font-family: var(--mono); }
-    .stat-card span { display: block; font-size: 13.5px; color: var(--soft); margin-top: 4px; }
+    .rm-brand { display: inline-flex; align-items: center; gap: 11px; }
+    .rm-mark {
+      width: 32px; height: 32px; border-radius: 6px; background: var(--sc-accent); color: var(--sc-accent-ink);
+      display: grid; place-items: center; font: 700 13px/1 var(--mono);
+    }
+    .rm-brand b { display: block; font-size: 15.5px; letter-spacing: -0.01em; line-height: 1.1; }
+    .rm-brand small { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sc-ink-soft); }
+    .rm-nav { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color: var(--sc-ink-soft); }
+    .rm-nav a:hover { color: var(--sc-ink); }
+    .rm-btn {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 18px;
+      border-radius: 6px; border: 1px solid transparent; font-size: 14px; font-weight: 700; white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .rm-btn--solid { background: var(--sc-accent); color: var(--sc-accent-ink); }
+    .rm-btn--solid:hover { background: #f2a43b; }
 
-    /* Sections & Bento */
-    section.band { padding: clamp(64px, 8vw, 112px) 0; border-bottom: 1px solid var(--line); }
-    .band--alt { background: #0c0f15; }
-    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(28px, 4vw, 48px); }
-    .sec-head p { color: var(--soft); max-width: 48ch; }
-    .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
-    .card {
-      grid-column: span 4; padding: clamp(22px, 3vw, 32px); border-radius: 20px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 40%), var(--glass);
-      border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px;
+    .rm-photo {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transform: scale(calc(1.02 + var(--sc-p, 0) * 0.08));
+      will-change: transform;
     }
-    .card--span6 { grid-column: span 6; }
-    .card--span7 { grid-column: span 7; }
-    .card--span5 { grid-column: span 5; }
-    .card p { color: var(--soft); font-size: 15.5px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
-    .tag {
-      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      color: #fde68a; background: var(--amber-tint); border: 1px solid rgba(245, 158, 11, 0.34);
+    .rm-photo--wipe {
+      position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
     }
-
-    /* Interactive Estimator & Shop Desk */
-    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .field { display: flex; flex-direction: column; gap: 7px; }
-    .field--full { grid-column: 1 / -1; }
-    .field label { font-size: 13.5px; font-weight: 600; color: #cbd5e1; }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 12px 14px; border-radius: 10px;
-      background: #07090d; border: 1px solid var(--line-strong); color: var(--ink); font: inherit; font-size: 15px;
-    }
-    .field input[type="range"] { padding: 0; accent-color: var(--amber); background: transparent; border: 0; }
-    .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .check-pill {
-      display: flex; align-items: center; gap: 9px; padding: 11px 13px; border-radius: 10px;
-      background: #07090d; border: 1px solid var(--line); font-size: 14px; cursor: pointer;
-    }
-    .check-pill input { width: 16px; height: 16px; accent-color: var(--amber); }
-
-    .price-big {
-      font-family: var(--mono); font-size: clamp(32px, 3.6vw, 46px); font-weight: 700; color: var(--ink); letter-spacing: -0.03em;
-    }
-    .price-big span { color: var(--amber-bright); }
-    .lead-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-      background: var(--amber-tint); border: 1px solid rgba(245, 158, 11, 0.38); color: #fde68a; font-size: 13px; font-weight: 600; width: max-content;
+    .rm-photo--wipe img {
+      width: 100%; height: 100%; object-fit: cover;
     }
 
-    .desk-box {
-      margin-top: 20px; padding: 20px; border-radius: 14px;
-      background: #06080c; border: 1px solid rgba(245, 158, 11, 0.32);
+    .rm-scrim-bl {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(12deg, rgba(10, 12, 15, 0.88) 0%, rgba(10, 12, 15, 0.42) 38%, transparent 68%);
     }
-    .desk-box pre {
-      margin: 12px 0 0; white-space: pre-wrap; font-family: var(--mono); font-size: 13px; line-height: 1.55; color: #dbe4ef;
+    .rm-scrim-left {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, rgba(10, 12, 15, 0.90) 0%, rgba(10, 12, 15, 0.46) 44%, transparent 74%);
     }
 
-    footer { padding: 48px 0; font-size: 13.5px; color: var(--dim); }
-    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-    footer a { color: var(--soft); text-decoration: underline; }
+    .rm-copy {
+      position: absolute; left: var(--edge); bottom: clamp(44px, 8vh, 88px); z-index: 5;
+      max-width: min(640px, 88vw);
+    }
+    .rm-copy--mid {
+      bottom: auto; top: 50%; transform: translateY(-50%);
+    }
+    .rm-kicker {
+      font: 700 12px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--sc-accent); margin-bottom: 14px;
+    }
+    .rm-h1 {
+      font-size: clamp(42px, 6vw, 84px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02;
+      color: var(--sc-ink);
+    }
+    .rm-h2 {
+      font-size: clamp(32px, 4.4vw, 62px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.06;
+      color: var(--sc-ink);
+    }
+    .rm-sub {
+      margin-top: 16px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; color: #d0d6df; max-width: 48ch;
+    }
 
-    @media (max-width: 960px) {
-      nav { display: none; }
-      .hero-grid { grid-template-columns: 1fr; }
-      .card, .card--span5, .card--span6, .card--span7 { grid-column: span 12; }
+    .rm-pan-stage {
+      display: flex; align-items: center; background: #101318;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .rm-rail {
+      display: flex; align-items: stretch; gap: 24px;
+      padding: 0 var(--edge);
+      width: max-content;
+    }
+    .rm-rail-intro {
+      width: clamp(320px, 34vw, 440px); flex: none;
+      display: flex; flex-direction: column; justify-content: center; padding-right: 20px;
+    }
+    .rm-bay {
+      width: clamp(320px, 30vw, 400px); flex: none;
+      padding: 28px; border-radius: 12px;
+      background: var(--sc-surface); border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .rm-bay-spec {
+      margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line);
+      font: 600 12.5px/1.4 var(--mono); color: var(--sc-accent);
+    }
+    .rm-bay h3 { font-size: 24px; letter-spacing: -0.02em; }
+    .rm-bay p { color: var(--sc-ink-soft); font-size: 15.5px; line-height: 1.55; }
+
+    .rm-flow {
+      padding: clamp(56px, 7vw, 96px) 0;
+      background: #0d0f12;
+      border-top: 1px solid var(--line);
+    }
+    .rm-wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--edge); }
+    .rm-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: 22px; margin-top: 32px; }
+    .rm-panel {
+      padding: clamp(22px, 3vw, 32px); border-radius: 12px;
+      background: var(--sc-surface); border: 1px solid var(--line);
+    }
+    .rm-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .rm-field { display: flex; flex-direction: column; gap: 7px; }
+    .rm-field--full { grid-column: 1 / -1; }
+    .rm-field label { font-size: 13.5px; font-weight: 600; color: #cfd6e0; }
+    .rm-field input, .rm-field select {
+      width: 100%; padding: 11px 13px; border-radius: 6px;
+      background: #0a0c0f; border: 1px solid var(--line-strong); color: var(--sc-ink); font: inherit; font-size: 15px;
+    }
+    .rm-field input[type="range"] { padding: 0; border: 0; background: transparent; accent-color: var(--sc-accent); }
+    .rm-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .rm-check {
+      display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 6px;
+      background: #0a0c0f; border: 1px solid var(--line); font-size: 14px; cursor: pointer;
+    }
+    .rm-check input { width: 16px; height: 16px; accent-color: var(--sc-accent); }
+
+    .rm-price { font: 700 clamp(32px, 3.6vw, 46px)/1.05 var(--mono); color: var(--sc-ink); margin: 12px 0; }
+    .rm-price span { color: var(--sc-accent); }
+    .rm-desk {
+      margin-top: 22px; padding: 24px; border-radius: 12px;
+      background: #0a0c0f; border: 1px solid var(--line-strong);
+    }
+    .rm-desk pre {
+      margin: 14px 0 0; white-space: pre-wrap; font: 400 13.5px/1.6 var(--mono); color: #d8dee8;
+    }
+
+    footer {
+      padding: 36px 0; border-top: 1px solid var(--line); background: #090b0d;
+      font-size: 13.5px; color: var(--sc-ink-soft);
+    }
+    footer .rm-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+    footer a { color: var(--sc-ink); text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .rm-nav { display: none; }
+      .rm-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      .stats, .field-grid, .check-grid { grid-template-columns: 1fr; }
-      .sec-head { flex-direction: column; align-items: flex-start; }
+      .rm-fields, .rm-checks { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="sample-bar">
-    <div class="wrap">
-      <span><strong>Sample Local-Business Site</strong> · Fictitious Huntsville fabrication shop built by Kip Ragsdale (all numbers stay in your browser).</span>
-      <a href="https://kip-png.github.io">Back to Kip's portfolio ↗</a>
-    </div>
-  </div>
-
-  <header>
-    <div class="wrap">
-      <a class="logo" href="#top">
-        <span class="logo-mark">RM</span>
-        <span class="logo-text">
-          <b>Redstone Metalworks</b>
-          <span>Huntsville, Alabama</span>
-        </span>
-      </a>
-      <nav aria-label="Primary">
-        <a href="#capabilities">Capabilities</a>
-        <a href="#estimator">Instant Estimator</a>
-        <a href="#desk">Shop Desk AI Demo</a>
-      </nav>
-      <a class="btn btn--amber" href="#estimator">Estimate a Job ↗</a>
-    </div>
+  <header class="rm-bar">
+    <a class="rm-brand" href="#top">
+      <span class="rm-mark">RM</span>
+      <span><b>Redstone Metalworks</b><small>Huntsville, AL · Sample Site</small></span>
+    </a>
+    <nav class="rm-nav" aria-label="Primary">
+      <a href="#act-weld">Weld Quality</a>
+      <a href="#act-bays">Shop Bays</a>
+      <a href="#estimator">Job Estimator</a>
+      <a href="https://kip-png.github.io">Portfolio ↗</a>
+    </nav>
+    <a class="rm-btn rm-btn--solid" href="#estimator">Estimate a Job</a>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Custom Steel, Aluminum &amp; Stainless</p>
-          <h1>Precision fabrication.<br />Quoted in minutes.</h1>
-          <p class="lede">
-            CNC plasma cutting, structural TIG/MIG welding, press-brake forming, and powder coating
-            for North Alabama contractors, machine shops, and commercial builders.
+    <section data-sc-act="pin" data-sc-span="2.0" data-sc-drift="#0d0f12">
+      <div data-sc-stage>
+        <img class="rm-photo" src="assets/photos/01-plasma.webp" alt="Industrial CNC plasma table cutting heavy steel plate in Huntsville fabrication bay" />
+        <div class="rm-scrim-bl"></div>
+        <div class="rm-copy" data-sc-cue="0 0.85 0">
+          <p class="rm-kicker">CNC Plasma · TIG Welding · 175-Ton Brake</p>
+          <h1 class="rm-h1" data-sc-kinetic="lines">Raw steel in.<br />Finished parts out.</h1>
+          <p class="rm-sub">
+            Custom plate cutting, structural welding, press-brake forming, and in-house powder coat
+            for North Alabama builders and machine shops.
           </p>
-          <div class="btn-row">
-            <a class="btn btn--amber" href="#estimator">Run an Instant Ballpark ↗</a>
-            <a class="btn btn--ghost" href="#desk">See the Shop-Desk Workflow ↓</a>
-          </div>
-        </div>
-
-        <div class="stats">
-          <div class="stat-card">
-            <strong>±0.015"</strong>
-            <span>HD CNC plasma &amp; brake tolerance</span>
-          </div>
-          <div class="stat-card">
-            <strong>3 to 5 d</strong>
-            <span>Standard Huntsville shop turnaround</span>
-          </div>
-          <div class="stat-card">
-            <strong>1" Plate</strong>
-            <span>Max mild steel cut capacity</span>
-          </div>
-          <div class="stat-card">
-            <strong>AWS D1.1</strong>
-            <span>Certified structural &amp; sanitary TIG</span>
-          </div>
         </div>
       </div>
     </section>
 
-    <section class="band" id="capabilities">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Floor Capabilities</p>
-            <h2>One bay from raw plate to finished part.</h2>
-          </div>
-          <p>No subbing your brackets out to three different shops across town.</p>
+    <section id="act-weld" data-sc-act="pin" data-sc-span="2.2" data-sc-drift="#11141a">
+      <div data-sc-stage>
+        <img class="rm-photo" src="assets/photos/01-plasma.webp" alt="" style="filter: brightness(0.45);" />
+        <figure class="rm-photo--wipe" data-sc-reveal="up" data-sc-reveal-at="0.06 0.48">
+          <img src="assets/photos/02-tig.webp" alt="Precision stacked-dimes stainless TIG weld seam on brushed 304 steel brackets" />
+        </figure>
+        <div class="rm-scrim-left"></div>
+        <div class="rm-copy rm-copy--mid" data-sc-cue="0.28 0.92">
+          <h2 class="rm-h2">Beads you do not<br />have to hide under paint.</h2>
+          <p class="rm-sub">
+            AWS D1.1 structural steel and sanitary 304 stainless TIG welded square, ground clean
+            where prints call for it, and inspected before leaving the table.
+          </p>
         </div>
+      </div>
+    </section>
 
-        <div class="bento">
-          <article class="card">
-            <span class="eyebrow">01 · Cutting</span>
-            <h3>CNC Plasma &amp; Waterjet</h3>
-            <p>Clean nested cuts from DXF or napkin sketch across mild steel, 304 stainless, and 6061 aluminum up to 1 inch thick.</p>
-            <div class="tags"><span class="tag">DXF / CAD Ready</span><span class="tag">Low Dross</span></div>
+    <section id="act-bays" data-sc-act="pan" data-sc-span="3.4" data-sc-drift="#101318">
+      <div data-sc-stage class="rm-pan-stage">
+        <div class="rm-rail" data-sc-pan="0.08">
+          <div class="rm-rail-intro">
+            <h2 class="rm-h2">One floor.<br />Four bays.</h2>
+            <p class="rm-sub">No hauling half-finished brackets across town between cutters, welders, and coaters.</p>
+          </div>
+          <article class="rm-bay">
+            <h3>CNC Plasma Table</h3>
+            <p>High-definition nested cutting directly from your DXF, STEP, or dimensioned shop sketch across mild steel, aluminum, and stainless.</p>
+            <div class="rm-bay-spec">Up to 1" plate · ±0.015" repeatability</div>
           </article>
-
-          <article class="card">
-            <span class="eyebrow">02 · Joining</span>
-            <h3>TIG, MIG &amp; Structural Weld</h3>
-            <p>Custom skids, equipment guards, stainless hoppers, and architectural steel handrails welded square and ground clean.</p>
-            <div class="tags"><span class="tag">Stainless TIG</span><span class="tag">Aluminum</span></div>
+          <article class="rm-bay">
+            <h3>175-Ton Press Brake</h3>
+            <p>Multi-axis CNC backgauge forming for clean, repeatable flanges, equipment guards, and heavy condenser mounting brackets.</p>
+            <div class="rm-bay-spec">10 ft bed · Tight bend radii</div>
           </article>
-
-          <article class="card">
-            <span class="eyebrow">03 · Finishing</span>
-            <h3>Press Brake &amp; Powder Coat</h3>
-            <p>175-ton CNC press brake forming paired with in-house sandblasting and durable matte or textured powder coat.</p>
-            <div class="tags"><span class="tag">175-Ton Brake</span><span class="tag">In-House Coat</span></div>
+          <article class="rm-bay">
+            <h3>TIG &amp; Structural Weld</h3>
+            <p>Certified structural steel skids, aluminum frames, and food-grade 304 stainless hoppers built square on heavy cast-iron tables.</p>
+            <div class="rm-bay-spec">AWS D1.1 · Mild, 304 SS, 6061 Al</div>
+          </article>
+          <article class="rm-bay">
+            <h3>Blast &amp; Powder Coat</h3>
+            <p>In-house media blasting and industrial matte or textured powder coat so finished parts arrive ready to bolt straight onto the job.</p>
+            <div class="rm-bay-spec">4 to 5 day standard turnaround</div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="band band--alt" id="estimator">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Interactive Job Estimator</p>
-            <h2>Get a rough shop number before you email drawings.</h2>
-          </div>
-          <p>Adjust material, processes, and batch size to see a realistic Huntsville shop ballpark and generate a shop-desk draft.</p>
+    <section data-sc-act="pin" data-sc-span="1.9" data-sc-drift="#0d0f12">
+      <div data-sc-stage>
+        <figure class="rm-photo--wipe" data-sc-reveal="iris" data-sc-reveal-at="0.05 0.50">
+          <img src="assets/photos/03-bay.webp" alt="Finished matte-black powder-coated steel brackets lined up on steel table in front of press brake" />
+        </figure>
+        <div class="rm-scrim-bl"></div>
+        <div class="rm-copy" data-sc-cue="0.28">
+          <h2 class="rm-h2">Quoted in minutes.<br />Built on schedule.</h2>
+          <p class="rm-sub">Run a rough shop ballpark below, then inspect the human-approved quote draft our office sees the second a job lands.</p>
         </div>
+      </div>
+    </section>
 
-        <div class="bento">
-          <div class="card card--span7">
-            <div class="field-grid">
-              <div class="field">
+    <section class="rm-flow" id="estimator">
+      <div class="rm-wrap">
+        <p class="rm-kicker">Interactive Shop Tool</p>
+        <h2 class="rm-h2">Instant Ballpark &amp; Shop-Desk Draft</h2>
+
+        <div class="rm-grid">
+          <div class="rm-panel">
+            <div class="rm-fields">
+              <div class="rm-field">
                 <label for="f-material">Material Grade</label>
                 <select id="f-material">
                   <option value="mild">A36 Mild Steel (1/4" plate)</option>
@@ -314,98 +288,74 @@
                   <option value="stainless">304 Stainless Steel (11 ga)</option>
                 </select>
               </div>
-              <div class="field">
+              <div class="rm-field">
                 <label for="f-turn">Turnaround</label>
                 <select id="f-turn">
                   <option value="std">Standard (4 to 5 business days)</option>
                   <option value="rush">Rush 48-Hour (+25%)</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="f-sqft">Part Area: <strong id="v-sqft" style="color:var(--amber-bright)">4.0</strong> sq ft / part</label>
+              <div class="rm-field">
+                <label for="f-sqft">Part Area: <strong id="v-sqft" style="color:var(--sc-accent)">4.0</strong> sq ft / part</label>
                 <input id="f-sqft" type="range" min="0.5" max="24" step="0.5" value="4" />
               </div>
-              <div class="field">
-                <label for="f-qty">Batch Quantity: <strong id="v-qty" style="color:var(--amber-bright)">6</strong> parts</label>
+              <div class="rm-field">
+                <label for="f-qty">Batch Quantity: <strong id="v-qty" style="color:var(--sc-accent)">6</strong> parts</label>
                 <input id="f-qty" type="range" min="1" max="50" step="1" value="6" />
               </div>
-              <div class="field field--full">
+              <div class="rm-field rm-field--full">
                 <label>Shop Operations</label>
-                <div class="check-grid">
-                  <label class="check-pill"><input type="checkbox" name="op" value="cut" checked /> CNC Plasma Cutting</label>
-                  <label class="check-pill"><input type="checkbox" name="op" value="bend" checked /> Press-Brake Forming</label>
-                  <label class="check-pill"><input type="checkbox" name="op" value="weld" /> TIG / MIG Welding</label>
-                  <label class="check-pill"><input type="checkbox" name="op" value="coat" /> Sandblast + Powder Coat</label>
+                <div class="rm-checks">
+                  <label class="rm-check"><input type="checkbox" name="op" value="cut" checked /> CNC Plasma Cutting</label>
+                  <label class="rm-check"><input type="checkbox" name="op" value="bend" checked /> Press-Brake Forming</label>
+                  <label class="rm-check"><input type="checkbox" name="op" value="weld" /> TIG / MIG Welding</label>
+                  <label class="rm-check"><input type="checkbox" name="op" value="coat" /> Sandblast + Powder Coat</label>
                 </div>
               </div>
-              <div class="field">
-                <label for="f-client">Your Name / Shop (for demo draft)</label>
+              <div class="rm-field">
+                <label for="f-client">Your Name / Shop</label>
                 <input id="f-client" type="text" value="Marcus Vance, Valley HVAC" />
               </div>
-              <div class="field">
+              <div class="rm-field">
                 <label for="f-part">Part Description</label>
                 <input id="f-part" type="text" value="Rooftop condenser mounting brackets" />
               </div>
             </div>
           </div>
 
-          <div class="card card--span5" style="border-color: rgba(245, 158, 11, 0.36); justify-content: center;">
-            <span class="eyebrow">Estimated Shop Ballpark</span>
-            <div class="price-big" id="out-range">$640<span> to $790</span></div>
-            <p id="out-breakdown" class="mono" style="font-size: 13px; color: var(--soft);">Material + setup + 2 operations · 6 parts (24.0 sq ft total)</p>
-            <div class="lead-pill" id="out-lead">Est. Lead Time: 4 to 5 business days</div>
-            <div class="btn-row" style="margin-top: 18px;">
-              <button type="button" class="btn btn--amber" id="btn-draft">Generate Shop-Desk Draft ↓</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="desk">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Human-In-The-Loop AI Workflow</p>
-            <h2>What the shop owner sees when a request lands.</h2>
-          </div>
-          <p>
-            Instead of an owner spending 45 minutes typing quotes at 8 p.m., AI drafts the customer
-            reply and cut-sheet checklist from the form above. Nothing sends until a human checks
-            the box.
-          </p>
-        </div>
-
-        <div class="bento">
-          <div class="card card--span12">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
-              <div>
-                <span class="eyebrow" style="margin-bottom:6px;">Shop Desk Preview</span>
-                <h3>Draft Quote &amp; Cut-Sheet Checklist</h3>
-              </div>
-              <label class="check-pill" style="border-color: rgba(245, 158, 11, 0.45);">
+          <div class="rm-panel" style="display:flex; flex-direction:column; justify-content:center;">
+            <p class="rm-kicker">Estimated Ballpark</p>
+            <div class="rm-price" id="out-range">$640<span> to $790</span></div>
+            <p id="out-breakdown" style="font: 500 13px/1.5 var(--mono); color: var(--sc-ink-soft);"></p>
+            <p id="out-lead" style="margin-top: 12px; font-weight: 600; color: var(--sc-ink);"></p>
+            <div style="margin-top: 22px;">
+              <label class="rm-check" style="border-color: var(--sc-accent);">
                 <input type="checkbox" id="desk-ok" />
                 <span id="desk-status">Waiting for shop estimator approval</span>
               </label>
             </div>
-            <div class="desk-box">
-              <strong style="font-size:13px; color:var(--amber-bright); letter-spacing:0.08em; text-transform:uppercase;">Drafted Customer Email &amp; Internal Notes</strong>
-              <pre id="desk-preview"></pre>
-            </div>
           </div>
+        </div>
+
+        <div class="rm-desk">
+          <p class="rm-kicker" style="margin-bottom:0;">Shop-Desk Draft (Nothing sends until approved)</p>
+          <pre id="desk-preview"></pre>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">
-      <span>Fictitious sample company: Redstone Custom Metalworks, Huntsville, AL · (256) 555-0194 (fictional). Built by Kip Ragsdale.</span>
-      <a href="https://kip-png.github.io">kip-png.github.io</a>
+    <div class="rm-wrap">
+      <span>Sample portfolio website for a fictitious Huntsville fab shop, built by Kip Ragsdale. (256) 555-0194 is fictional.</span>
+      <a href="https://kip-png.github.io">Back to kip-png.github.io</a>
     </div>
   </footer>
 
+  <script src="assets/engine/scrollcraft.js"></script>
   <script>
+    ScrollCraft.mount(document.body);
+
     (function () {
       var matEl = document.getElementById('f-material');
       var turnEl = document.getElementById('f-turn');
@@ -442,18 +392,15 @@
 
         var totalSqft = sqft * qty;
         var matCost = totalSqft * m.rate;
-        var setup = 95;
         var opCost = 0;
-        ops.forEach(function (k) {
-          opCost += (k === 'cut' ? totalSqft * OP_COST[k] : qty * OP_COST[k]);
-        });
-        var sub = (matCost + setup + opCost) * (rush ? 1.25 : 1);
+        ops.forEach(function (k) { opCost += (k === 'cut' ? totalSqft * OP_COST[k] : qty * OP_COST[k]); });
+        var sub = (matCost + 95 + opCost) * (rush ? 1.25 : 1);
         var low = Math.round((sub * 0.92) / 10) * 10;
         var high = Math.round((sub * 1.12) / 10) * 10;
 
         outRange.innerHTML = '$' + low.toLocaleString() + '<span> to $' + high.toLocaleString() + '</span>';
-        outBreak.textContent = m.label + ' · ' + qty + ' parts (' + totalSqft.toFixed(1) + ' sq ft) · ' + (ops.length ? ops.length + ' shop ops' : 'material only');
-        outLead.textContent = rush ? 'Est. Lead Time: 48-hour rush slot' : 'Est. Lead Time: 4 to 5 business days';
+        outBreak.textContent = m.label + ' · ' + qty + ' parts (' + totalSqft.toFixed(1) + ' sq ft)';
+        outLead.textContent = rush ? 'Turnaround: 48-hour rush slot' : 'Turnaround: 4 to 5 business days';
 
         var opList = ops.map(function (k) { return OP_NAME[k]; }).join(', ') || 'Raw cut-to-size only';
         var client = clientEl.value.trim() || 'Customer';
@@ -467,10 +414,10 @@
           'Based on ' + qty + ' parts (' + sqft.toFixed(1) + ' sq ft each) in ' + m.label + '\n' +
           'with ' + opList + ', our shop ballpark is $' + low.toLocaleString() + ' to $' + high.toLocaleString() + '.\n' +
           'Estimated turnaround: ' + (rush ? '48-hour rush' : '4 to 5 business days') + ' from DXF sign-off.\n\n' +
-          'Reply with your DXF or rough sketch and we will lock in a firm line-item quote.\n\n' +
+          'Reply with your DXF or sketch and we will lock in a firm line-item quote.\n\n' +
           '--- INTERNAL SHOP CHECKLIST (VERIFY BEFORE SENDING) ---\n' +
           '[ ] Confirm plate stock on rack: ' + totalSqft.toFixed(1) + ' sq ft ' + m.label + '\n' +
-          '[ ] Check bend radius & tolerance callouts on drawing\n' +
+          '[ ] Check bend radius and tolerance callouts on drawing\n' +
           '[ ] Verify weld/finish spec before locking firm price';
       }
 
@@ -479,10 +426,6 @@
         el.addEventListener('change', calc);
       });
       document.querySelectorAll('input[name="op"]').forEach(function (el) { el.addEventListener('change', calc); });
-      document.getElementById('btn-draft').addEventListener('click', function () {
-        calc();
-        document.getElementById('desk').scrollIntoView({ behavior: 'smooth' });
-      });
       deskOk.addEventListener('change', function () {
         deskStatus.textContent = deskOk.checked
           ? 'Approved by estimator · Ready to send (demo only)'
