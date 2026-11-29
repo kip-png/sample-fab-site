@@ -73,12 +73,12 @@
 
   var camera = new THREE.PerspectiveCamera(36, 16 / 9, 0.1, 100);
 
-  // --- Lighting ---
-  var hemi = new THREE.HemisphereLight(0xdbe8f7, 0x1a1410, 0.8);
+  // --- Industrial Studio Lighting (bright softbox fills so steel & stainless gleam without black reflections) ---
+  var hemi = new THREE.HemisphereLight(0xeef5ff, 0x3b4554, 1.45);
   scene.add(hemi);
 
-  var keyLight = new THREE.DirectionalLight(0xfff0dd, 2.2);
-  keyLight.position.set(8, 12, 8);
+  var keyLight = new THREE.DirectionalLight(0xfff4e4, 2.8);
+  keyLight.position.set(8, 13, 9);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(2048, 2048);
   keyLight.shadow.camera.near = 1;
@@ -89,11 +89,15 @@
   keyLight.shadow.camera.bottom = -8;
   scene.add(keyLight);
 
-  var rimLight = new THREE.DirectionalLight(0x70a8e0, 1.1);
-  rimLight.position.set(-9, 7, -8);
+  var fillLight = new THREE.DirectionalLight(0xc2d8f0, 1.75);
+  fillLight.position.set(-9, 8, 7);
+  scene.add(fillLight);
+
+  var rimLight = new THREE.DirectionalLight(0xf6c58f, 1.35);
+  rimLight.position.set(-5, 6, -10);
   scene.add(rimLight);
 
-  var arcLight = new THREE.PointLight(0xf59e0b, 0, 12);
+  var arcLight = new THREE.PointLight(0xf59e0b, 0, 14);
   arcLight.position.set(0, 1.5, 0);
   scene.add(arcLight);
 
@@ -110,10 +114,10 @@
   }
 
   var rawSteelTex = makeTex(256, 256, function (ctx, w, h) {
-    ctx.fillStyle = '#5c6674';
+    ctx.fillStyle = '#9aa8b8';
     ctx.fillRect(0, 0, w, h);
     for (var i = 0; i < 140; i++) {
-      ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.06)' : 'rgba(15,18,24,0.09)';
+      ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.12)' : 'rgba(25,32,42,0.10)';
       ctx.fillRect(0, (i * 19) % h, w, 1 + (i % 3));
     }
   });
@@ -142,19 +146,19 @@
   }
 
   // --- Part Materials (raw steel smoothly transitions to matte-black powder coat) ---
-  var rawColor = new THREE.Color(0x7d8999);
-  var coatColor = new THREE.Color(0x1b1f26);
+  var rawColor = new THREE.Color(0xc2cfdd);
+  var coatColor = new THREE.Color(0x363e4a);
   var partMat = new THREE.MeshStandardMaterial({
     map: rawSteelTex,
     color: rawColor.clone(),
-    roughness: 0.38,
-    metalness: 0.84
+    roughness: 0.42,
+    metalness: 0.36
   });
 
   // --- Outer Scrap Skeleton (4 breakaway pieces that blast away during Stage 01 Plasma Cut!) ---
   var scrapGroup = new THREE.Group();
   root.add(scrapGroup);
-  var scrapMat = new THREE.MeshStandardMaterial({ map: rawSteelTex, color: 0x5d6775, roughness: 0.48, metalness: 0.78 });
+  var scrapMat = new THREE.MeshStandardMaterial({ map: rawSteelTex, color: 0x93a1b2, roughness: 0.48, metalness: 0.34 });
   var scrapPieces = [];
   var scrapSpecs = [
     { w: 7.4, d: 1.0, x: 0, z: -2.15, vx: 0, vy: 2.2, vz: -3.8, rx: -1.4, rz: 0.3 },
@@ -297,7 +301,7 @@
   // Stainless Grade-8 Mounting Bolts & Washers (Stage 04)
   var boltGroup = new THREE.Group();
   root.add(boltGroup);
-  var ssMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.22, metalness: 0.95 });
+  var ssMat = new THREE.MeshStandardMaterial({ color: 0xeaf1f8, roughness: 0.28, metalness: 0.45 });
   [[-0.75, -1.0], [0.75, -1.0], [-0.75, 1.0], [0.75, 1.0]].forEach(function (pos) {
     var washer = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.04, 20), ssMat);
     washer.position.set(pos[0], 0.10, pos[1]);
@@ -474,8 +478,8 @@
     var coatT = exploded ? 1 : Math.max(0, Math.min(1, scaled - 3));
     var ec = easeInOutCubic(coatT);
     partMat.color.copy(rawColor).lerp(coatColor, ec);
-    partMat.roughness = 0.38 + ec * 0.44;
-    partMat.metalness = 0.84 - ec * 0.62;
+    partMat.roughness = 0.42 + ec * 0.36;
+    partMat.metalness = 0.36 - ec * 0.20;
 
     boltGroup.visible = exploded || coatT > 0.25;
     var bLocal = exploded ? 1 : Math.max(0, Math.min(1, (coatT - 0.25) / 0.75));
