@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Redstone Custom Metalworks — Real-Time 3D Scroll-Fabricating Assembly
-   Raw 1/4" A36 steel plate -> CNC Plasma Cut + Scrap Blast-Off -> 175-Ton
-   Press-Brake 90-deg Live Bending -> Gussets + TIG Weld Beads -> Matte-Black
-   Powder Coat + Stainless Hardware. Includes Explode Assembly + 360 Orbit.
+   Redstone Custom Metalworks — Photorealistic Studio 3D Fabrication Assembly
+   PMREM Studio HDRI reflections, beveled steel geometry, anisotropic brushed
+   steel + bump maps, 3D stacked-dime TIG weld beads, threaded stainless bolts,
+   CNC plasma torch sparks & Explode Assembly.
    ========================================================================== */
 (function () {
   'use strict';
@@ -57,108 +57,184 @@
     }
   ];
 
-  // --- Renderer & Scene ---
+  // --- Renderer ---
   var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.18;
+  renderer.toneMappingExposure = 1.16;
 
   var scene = new THREE.Scene();
   var darkBg = new THREE.Color(0x090b0f);
-  var shopBg = new THREE.Color(0x181d25);
+  var shopBg = new THREE.Color(0x1b212a);
   scene.background = darkBg.clone();
-  scene.fog = new THREE.FogExp2(0x090b0f, 0.025);
+  scene.fog = new THREE.FogExp2(0x090b0f, 0.022);
 
-  var camera = new THREE.PerspectiveCamera(36, 16 / 9, 0.1, 100);
+  var camera = new THREE.PerspectiveCamera(35, 16 / 9, 0.1, 100);
 
-  // --- Industrial Studio Lighting (bright softbox fills so steel & stainless gleam without black reflections) ---
-  var hemi = new THREE.HemisphereLight(0xeef5ff, 0x3b4554, 1.45);
+  // --- PMREM Studio HDRI Environment Map ---
+  function buildIndustrialEnv() {
+    var pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    var envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x181f29);
+    var overhead = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 24),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+    );
+    overhead.position.set(0, 11, 0);
+    overhead.rotation.x = Math.PI / 2;
+    envScene.add(overhead);
+    var warmBank = new THREE.Mesh(
+      new THREE.PlaneGeometry(16, 8),
+      new THREE.MeshBasicMaterial({ color: 0xffd099, side: THREE.DoubleSide })
+    );
+    warmBank.position.set(12, 4, 9);
+    warmBank.lookAt(0, 0, 0);
+    envScene.add(warmBank);
+    var coolBank = new THREE.Mesh(
+      new THREE.PlaneGeometry(16, 8),
+      new THREE.MeshBasicMaterial({ color: 0x9ec6f0, side: THREE.DoubleSide })
+    );
+    coolBank.position.set(-12, 5, -7);
+    coolBank.lookAt(0, 0, 0);
+    envScene.add(coolBank);
+    var rt = pmrem.fromScene(envScene, 0.03);
+    pmrem.dispose();
+    return rt.texture;
+  }
+  scene.environment = buildIndustrialEnv();
+
+  // --- Lighting ---
+  var hemi = new THREE.HemisphereLight(0xeef5ff, 0x2a323e, 0.85);
   scene.add(hemi);
 
-  var keyLight = new THREE.DirectionalLight(0xfff4e4, 2.8);
-  keyLight.position.set(8, 13, 9);
+  var keyLight = new THREE.DirectionalLight(0xfff4e4, 2.5);
+  keyLight.position.set(9, 14, 9);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(2048, 2048);
   keyLight.shadow.camera.near = 1;
-  keyLight.shadow.camera.far = 35;
-  keyLight.shadow.camera.left = -8;
-  keyLight.shadow.camera.right = 8;
-  keyLight.shadow.camera.top = 8;
-  keyLight.shadow.camera.bottom = -8;
+  keyLight.shadow.camera.far = 36;
+  keyLight.shadow.camera.left = -9;
+  keyLight.shadow.camera.right = 9;
+  keyLight.shadow.camera.top = 9;
+  keyLight.shadow.camera.bottom = -9;
+  keyLight.shadow.bias = -0.0004;
+  keyLight.shadow.radius = 2.5;
   scene.add(keyLight);
 
-  var fillLight = new THREE.DirectionalLight(0xc2d8f0, 1.75);
+  var fillLight = new THREE.DirectionalLight(0xc2d8f0, 1.15);
   fillLight.position.set(-9, 8, 7);
   scene.add(fillLight);
-
-  var rimLight = new THREE.DirectionalLight(0xf6c58f, 1.35);
-  rimLight.position.set(-5, 6, -10);
-  scene.add(rimLight);
 
   var arcLight = new THREE.PointLight(0xf59e0b, 0, 14);
   arcLight.position.set(0, 1.5, 0);
   scene.add(arcLight);
 
-  // --- Procedural Brushed Steel & Powder Coat Textures ---
+  // --- Procedural Brushed Steel PBR Maps ---
   function makeTex(w, h, fn) {
-    var c = document.createElement('canvas');
-    c.width = w; c.height = h;
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
     fn(c.getContext('2d'), w, h);
     var t = new THREE.CanvasTexture(c);
-    t.wrapS = THREE.RepeatWrapping;
-    t.wrapT = THREE.RepeatWrapping;
-    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 8;
     return t;
   }
 
-  var rawSteelTex = makeTex(256, 256, function (ctx, w, h) {
-    ctx.fillStyle = '#9aa8b8';
+  var brushedColor = makeTex(512, 512, function (ctx, w, h) {
+    ctx.fillStyle = '#9aa6b5';
     ctx.fillRect(0, 0, w, h);
-    for (var i = 0; i < 140; i++) {
-      ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.12)' : 'rgba(25,32,42,0.10)';
-      ctx.fillRect(0, (i * 19) % h, w, 1 + (i % 3));
+    for (var i = 0; i < 320; i++) {
+      ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.11)' : 'rgba(20,26,35,0.10)';
+      ctx.fillRect(0, (i * 17) % h, w, 1 + (i % 2));
+    }
+  });
+  brushedColor.colorSpace = THREE.SRGBColorSpace;
+
+  var brushedBump = makeTex(512, 512, function (ctx, w, h) {
+    ctx.fillStyle = '#808080';
+    ctx.fillRect(0, 0, w, h);
+    for (var i = 0; i < 420; i++) {
+      ctx.fillStyle = i % 2 ? '#c4c4c4' : '#424242';
+      ctx.fillRect(0, (i * 13) % h, w, 1 + (i % 2));
     }
   });
 
-  // --- Scene Root & CNC Plasma Slat Table ---
+  function makeBeveledPlate(w, h, d) {
+    var shape = new THREE.Shape();
+    var hw = w / 2, hd = d / 2, r = 0.06;
+    shape.moveTo(-hw + r, -hd);
+    shape.lineTo(hw - r, -hd);
+    shape.quadraticCurveTo(hw, -hd, hw, -hd + r);
+    shape.lineTo(hw, hd - r);
+    shape.quadraticCurveTo(hw, hd, hw - r, hd);
+    shape.lineTo(-hw + r, hd);
+    shape.quadraticCurveTo(-hw, hd, -hw, hd - r);
+    shape.lineTo(-hw, -hd + r);
+    shape.quadraticCurveTo(-hw, -hd, -hw + r, -hd);
+    var geo = new THREE.ExtrudeGeometry(shape, {
+      depth: h - 0.04,
+      bevelEnabled: true,
+      bevelThickness: 0.02,
+      bevelSize: 0.02,
+      bevelSegments: 2
+    });
+    geo.rotateX(Math.PI / 2);
+    geo.translate(0, (h - 0.04) / 2, 0);
+    return geo;
+  }
+
+  // --- Scene Root & Heavy CNC Slat Table ---
   var root = new THREE.Group();
   scene.add(root);
+
+  var floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(70, 70),
+    new THREE.MeshStandardMaterial({ color: 0x0d1016, roughness: 0.9, metalness: 0.08 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -0.78;
+  floor.receiveShadow = true;
+  root.add(floor);
 
   var tableGroup = new THREE.Group();
   tableGroup.position.y = -0.36;
   root.add(tableGroup);
 
-  var tableBase = new THREE.Mesh(
-    new THREE.BoxGeometry(9.6, 0.35, 6.8),
-    new THREE.MeshStandardMaterial({ color: 0x12161d, roughness: 0.85, metalness: 0.4 })
+  var tableFrame = new THREE.Mesh(
+    new THREE.BoxGeometry(9.8, 0.42, 7.0),
+    new THREE.MeshStandardMaterial({ color: 0x161b23, roughness: 0.72, metalness: 0.55 })
   );
-  tableBase.position.y = -0.25;
-  tableBase.receiveShadow = true;
-  tableGroup.add(tableBase);
+  tableFrame.position.y = -0.22;
+  tableFrame.receiveShadow = true;
+  tableGroup.add(tableFrame);
 
-  var slatMat = new THREE.MeshStandardMaterial({ color: 0x262d38, roughness: 0.6, metalness: 0.7 });
-  for (var s = -4.2; s <= 4.2; s += 0.6) {
-    var slat = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.24, 6.4), slatMat);
-    slat.position.set(s, 0.02, 0);
+  var slatMat = new THREE.MeshStandardMaterial({ color: 0x353e4b, roughness: 0.45, metalness: 0.78 });
+  for (var s = -4.2; s <= 4.2; s += 0.56) {
+    var slat = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.24, 6.5), slatMat);
+    slat.position.set(s, 0.04, 0);
     tableGroup.add(slat);
   }
 
-  // --- Part Materials (raw steel smoothly transitions to matte-black powder coat) ---
-  var rawColor = new THREE.Color(0xc2cfdd);
-  var coatColor = new THREE.Color(0x363e4a);
+  var rawColor = new THREE.Color(0xcbd6e2);
+  var coatColor = new THREE.Color(0x282e38);
   var partMat = new THREE.MeshStandardMaterial({
-    map: rawSteelTex,
+    map: brushedColor,
+    bumpMap: brushedBump,
+    bumpScale: 0.014,
     color: rawColor.clone(),
-    roughness: 0.42,
-    metalness: 0.36
+    roughness: 0.28,
+    metalness: 0.82
   });
 
-  // --- Outer Scrap Skeleton (4 breakaway pieces that blast away during Stage 01 Plasma Cut!) ---
+  // --- Outer Scrap Skeleton ---
   var scrapGroup = new THREE.Group();
   root.add(scrapGroup);
-  var scrapMat = new THREE.MeshStandardMaterial({ map: rawSteelTex, color: 0x93a1b2, roughness: 0.48, metalness: 0.34 });
+  var scrapMat = new THREE.MeshStandardMaterial({
+    map: brushedColor, bumpMap: brushedBump, bumpScale: 0.012,
+    color: 0xa2b0bf, roughness: 0.36, metalness: 0.78
+  });
   var scrapPieces = [];
   var scrapSpecs = [
     { w: 7.4, d: 1.0, x: 0, z: -2.15, vx: 0, vy: 2.2, vz: -3.8, rx: -1.4, rz: 0.3 },
@@ -174,59 +250,57 @@
     scrapPieces.push({ mesh: m, spec: sp });
   });
 
-  // --- Live CNC Plasma Torch Head & Spark Particles ---
+  // --- Live CNC Plasma Torch Head & Sparks ---
   var torchGroup = new THREE.Group();
   var nozzle = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.14, 0.06, 0.7, 16),
-    new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.3, metalness: 0.85 })
+    new THREE.CylinderGeometry(0.15, 0.055, 0.72, 20),
+    new THREE.MeshStandardMaterial({ color: 0xe08438, roughness: 0.22, metalness: 0.9 })
   );
-  nozzle.position.y = 0.55;
+  nozzle.position.y = 0.56;
   torchGroup.add(nozzle);
   var gantryArm = new THREE.Mesh(
-    new THREE.BoxGeometry(0.28, 0.9, 0.28),
-    new THREE.MeshStandardMaterial({ color: 0x1f2530, roughness: 0.5, metalness: 0.6 })
+    new THREE.BoxGeometry(0.3, 0.95, 0.3),
+    new THREE.MeshStandardMaterial({ color: 0x222936, roughness: 0.45, metalness: 0.7 })
   );
-  gantryArm.position.y = 1.25;
+  gantryArm.position.y = 1.28;
   torchGroup.add(gantryArm);
   var plasmaTip = new THREE.Mesh(
-    new THREE.SphereGeometry(0.11, 12, 12),
-    new THREE.MeshBasicMaterial({ color: 0xffc864 })
+    new THREE.SphereGeometry(0.12, 14, 14),
+    new THREE.MeshBasicMaterial({ color: 0xffd27a })
   );
   plasmaTip.position.y = 0.16;
   torchGroup.add(plasmaTip);
   root.add(torchGroup);
 
   var sparks = [];
-  var sparkGeo = new THREE.SphereGeometry(0.04, 6, 6);
-  var sparkMat = new THREE.MeshBasicMaterial({ color: 0xffaa2b });
-  for (var spk = 0; spk < 18; spk++) {
+  var sparkGeo = new THREE.SphereGeometry(0.045, 6, 6);
+  var sparkMat = new THREE.MeshBasicMaterial({ color: 0xffae2e });
+  for (var spk = 0; spk < 20; spk++) {
     var sm = new THREE.Mesh(sparkGeo, sparkMat);
     torchGroup.add(sm);
-    sparks.push({ mesh: sm, ang: (spk / 18) * Math.PI * 2, spd: 0.7 + (spk % 4) * 0.35, ph: (spk * 0.17) % 1 });
+    sparks.push({ mesh: sm, ang: (spk / 20) * Math.PI * 2, spd: 0.7 + (spk % 4) * 0.35, ph: (spk * 0.17) % 1 });
   }
 
-  // --- Main Heavy Structural Bracket Assembly ---
+  // --- Main Beveled Bracket Assembly ---
   var bracketGroup = new THREE.Group();
   root.add(bracketGroup);
 
-  // Center Base Plate (with dark recessed mounting slots)
-  var basePlate = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 3.2), partMat);
+  var basePlate = new THREE.Mesh(makeBeveledPlate(2.6, 0.16, 3.2), partMat);
   basePlate.castShadow = true;
   basePlate.receiveShadow = true;
   bracketGroup.add(basePlate);
 
-  var slotMat = new THREE.MeshBasicMaterial({ color: 0x07090c });
+  var slotMat = new THREE.MeshBasicMaterial({ color: 0x06080b });
   [[-0.75, -1.0], [0.75, -1.0], [-0.75, 1.0], [0.75, 1.0]].forEach(function (pos) {
-    var sl = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.18, 16), slotMat);
+    var sl = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.19, 20), slotMat);
     sl.position.set(pos[0], 0, pos[1]);
     bracketGroup.add(sl);
   });
 
-  // Left & Right Hinge Pivots for Live 175-Ton Press-Brake Bending (0 -> 90 deg!)
   var leftPivot = new THREE.Group();
   leftPivot.position.set(-1.3, 0, 0);
   bracketGroup.add(leftPivot);
-  var leftFlange = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.16, 3.2), partMat);
+  var leftFlange = new THREE.Mesh(makeBeveledPlate(1.25, 0.16, 3.2), partMat);
   leftFlange.position.set(-0.625, 0, 0);
   leftFlange.castShadow = true;
   leftFlange.receiveShadow = true;
@@ -235,13 +309,12 @@
   var rightPivot = new THREE.Group();
   rightPivot.position.set(1.3, 0, 0);
   bracketGroup.add(rightPivot);
-  var rightFlange = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.16, 3.2), partMat);
+  var rightFlange = new THREE.Mesh(makeBeveledPlate(1.25, 0.16, 3.2), partMat);
   rightFlange.position.set(0.625, 0, 0);
   rightFlange.castShadow = true;
   rightFlange.receiveShadow = true;
   rightPivot.add(rightFlange);
 
-  // Reinforcement Triangular Gussets + Top Saddle Collar (Stage 03)
   var gussetGroup = new THREE.Group();
   root.add(gussetGroup);
 
@@ -250,69 +323,78 @@
   triShape.lineTo(0.95, 0);
   triShape.lineTo(0, 0.95);
   triShape.closePath();
-  var gusGeo = new THREE.ExtrudeGeometry(triShape, { depth: 0.14, bevelEnabled: false });
+  var gusGeo = new THREE.ExtrudeGeometry(triShape, {
+    depth: 0.12, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2
+  });
 
   [[-1.22, -1.1, 1], [-1.22, 0.96, 1], [1.22, -1.1, -1], [1.22, 0.96, -1]].forEach(function (g) {
     var gm = new THREE.Mesh(gusGeo, partMat);
-    gm.position.set(g[0], 0.08, g[1]);
+    gm.position.set(g[0], 0.09, g[1]);
     if (g[2] === -1) {
       gm.rotation.y = Math.PI;
-      gm.position.z += 0.14;
+      gm.position.z += 0.12;
     }
     gm.castShadow = true;
     gussetGroup.add(gm);
   });
 
-  // Heavy Top Mounting Collar Tube
-  var collar = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.85, 28, 1, true), partMat);
-  collar.material = partMat;
-  collar.position.set(0, 0.5, 0);
-  var collarSolid = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.85, 28), partMat);
-  collarSolid.position.set(0, 0.5, 0);
+  var collarSolid = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.86, 36), partMat);
+  collarSolid.position.set(0, 0.51, 0);
   collarSolid.castShadow = true;
   gussetGroup.add(collarSolid);
-  var collarBore = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.88, 24), slotMat);
-  collarBore.position.set(0, 0.5, 0);
+  var collarChamfer = new THREE.Mesh(new THREE.TorusGeometry(0.54, 0.03, 12, 36), partMat);
+  collarChamfer.rotation.x = Math.PI / 2;
+  collarChamfer.position.set(0, 0.93, 0);
+  gussetGroup.add(collarChamfer);
+  var collarBore = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.9, 28), slotMat);
+  collarBore.position.set(0, 0.51, 0);
   gussetGroup.add(collarBore);
 
-  // Glowing Metallic TIG Weld Seams (stacked-dime amber/gold beads!)
+  // True 3D Stacked-Dime Overlapping TIG Weld Beads
   var weldGroup = new THREE.Group();
   root.add(weldGroup);
   var weldMat = new THREE.MeshStandardMaterial({
-    color: 0xdba04b,
-    emissive: 0xc26a12,
-    emissiveIntensity: 0.35,
-    roughness: 0.25,
-    metalness: 0.92
+    color: 0xe6ad52,
+    emissive: 0x8a4808,
+    emissiveIntensity: 0.25,
+    roughness: 0.18,
+    metalness: 0.94
   });
-  // Circular TIG weld ring around collar base
-  var collarWeld = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.055, 12, 32), weldMat);
-  collarWeld.rotation.x = Math.PI / 2;
-  collarWeld.position.set(0, 0.11, 0);
-  weldGroup.add(collarWeld);
-  // Linear TIG weld beads along inner flange corners
+  var dimeGeo = new THREE.SphereGeometry(0.068, 12, 10);
+  dimeGeo.scale(1.0, 0.65, 1.0);
+  for (var a = 0; a < 28; a++) {
+    var ang = (a / 28) * Math.PI * 2;
+    var dm = new THREE.Mesh(dimeGeo, weldMat);
+    dm.position.set(Math.cos(ang) * 0.57, 0.11, Math.sin(ang) * 0.57);
+    weldGroup.add(dm);
+  }
   [-1.21, 1.21].forEach(function (xPos) {
-    var seam = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 3.1, 12), weldMat);
-    seam.rotation.x = Math.PI / 2;
-    seam.position.set(xPos, 0.11, 0);
-    weldGroup.add(seam);
+    for (var b = 0; b < 24; b++) {
+      var bz = -1.46 + (b / 23) * 2.92;
+      var bm = new THREE.Mesh(dimeGeo, weldMat);
+      bm.position.set(xPos, 0.11, bz);
+      weldGroup.add(bm);
+    }
   });
 
-  // Stainless Grade-8 Mounting Bolts & Washers (Stage 04)
+  // Gleaming Stainless Grade-8 Hex Bolts, Washers & Shanks
   var boltGroup = new THREE.Group();
   root.add(boltGroup);
-  var ssMat = new THREE.MeshStandardMaterial({ color: 0xeaf1f8, roughness: 0.28, metalness: 0.45 });
+  var ssMat = new THREE.MeshStandardMaterial({ color: 0xf0f4f8, roughness: 0.16, metalness: 0.95 });
   [[-0.75, -1.0], [0.75, -1.0], [-0.75, 1.0], [0.75, 1.0]].forEach(function (pos) {
-    var washer = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.04, 20), ssMat);
+    var washer = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.04, 24), ssMat);
     washer.position.set(pos[0], 0.10, pos[1]);
     boltGroup.add(washer);
-    var head = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.14, 6), ssMat);
+    var head = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.175, 0.14, 6), ssMat);
     head.position.set(pos[0], 0.19, pos[1]);
     head.castShadow = true;
     boltGroup.add(head);
+    var shank = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.32, 16), ssMat);
+    shank.position.set(pos[0], -0.06, pos[1]);
+    boltGroup.add(shank);
   });
 
-  // --- UI & Interaction ---
+  // --- UI & Controls ---
   var uiNum = document.getElementById('fa-num');
   var uiSpec = document.getElementById('fa-spec');
   var uiTitle = document.getElementById('fa-title');
@@ -322,21 +404,14 @@
   var lightBtn = document.getElementById('fa-light');
   var dots = Array.from(document.querySelectorAll('[data-fa-step]'));
 
-  var targetP = 0;
-  var currentP = reduceMotion ? 1 : 0;
-  var exploded = false;
-  var explodeLerp = 0;
-  var shopLight = false;
-  var lightLerp = 0;
-  var activeIdx = -1;
-  var clock = 0;
-
-  var dragActive = false, dragX = 0, dragY = 0;
-  var userAz = 0, userEl = 0;
+  var targetP = 0, currentP = reduceMotion ? 1 : 0;
+  var exploded = false, explodeLerp = 0;
+  var shopLight = false, lightLerp = 0;
+  var activeIdx = -1, clock = 0;
+  var dragActive = false, dragX = 0, dragY = 0, userAz = 0, userEl = 0;
 
   canvas.addEventListener('pointerdown', function (e) {
-    dragActive = true;
-    dragX = e.clientX; dragY = e.clientY;
+    dragActive = true; dragX = e.clientX; dragY = e.clientY;
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', function (e) {
@@ -362,7 +437,6 @@
       lightBtn.textContent = shopLight ? 'Dark Studio' : 'Shop Light';
     });
   }
-
   dots.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var idx = Number(btn.dataset.faStep || 0);
@@ -416,8 +490,8 @@
 
     scene.background.copy(darkBg).lerp(shopBg, lightLerp);
     scene.fog.color.copy(scene.background);
-    hemi.intensity = 0.8 + lightLerp * 0.8;
-    keyLight.intensity = 2.2 + lightLerp * 0.85;
+    hemi.intensity = 0.85 + lightLerp * 0.75;
+    keyLight.intensity = 2.5 + lightLerp * 0.75;
 
     if (uiProg) uiProg.style.transform = 'scaleX(' + currentP.toFixed(4) + ')';
 
@@ -425,7 +499,6 @@
     var idx = Math.min(STAGES.length - 1, Math.round(scaled));
     updateHUD(idx);
 
-    // Stage 0 -> 1: Plasma Torch Cut + Scrap Skeleton Blast-Off!
     var cutT = Math.max(0, Math.min(1, scaled));
     var showTorch = !exploded && cutT > 0.04 && cutT < 0.96;
     torchGroup.visible = showTorch;
@@ -456,7 +529,6 @@
       });
     }
 
-    // Stage 1 -> 2: Live 175-Ton Press-Brake 90-Degree Flange Folding!
     var bendT = exploded ? 1 : Math.max(0, Math.min(1, scaled - 1));
     var bendAng = easeInOutCubic(bendT) * (Math.PI / 2);
     leftPivot.rotation.z = -bendAng;
@@ -464,7 +536,6 @@
     leftPivot.position.x = -1.3 - explodeLerp * 0.9;
     rightPivot.position.x = 1.3 + explodeLerp * 0.9;
 
-    // Stage 2 -> 3: Reinforcement Gussets + TIG Weld Beads
     var weldT = exploded ? 1 : Math.max(0, Math.min(1, scaled - 2));
     var ew = easeOutCubic(weldT);
     gussetGroup.visible = exploded || weldT > 0.01;
@@ -474,22 +545,19 @@
     weldGroup.scale.setScalar(Math.max(0.01, easeOutCubic(wLocal)));
     weldGroup.position.y = explodeLerp * 2.15;
 
-    // Stage 3 -> 4: Matte-Black Powder Coat Transition + Stainless Grade-8 Bolts
     var coatT = exploded ? 1 : Math.max(0, Math.min(1, scaled - 3));
     var ec = easeInOutCubic(coatT);
     partMat.color.copy(rawColor).lerp(coatColor, ec);
-    partMat.roughness = 0.42 + ec * 0.36;
-    partMat.metalness = 0.36 - ec * 0.20;
+    partMat.roughness = 0.28 + ec * 0.44;
+    partMat.metalness = 0.82 - ec * 0.62;
 
     boltGroup.visible = exploded || coatT > 0.25;
     var bLocal = exploded ? 1 : Math.max(0, Math.min(1, (coatT - 0.25) / 0.75));
     boltGroup.position.y = (1 - easeOutCubic(bLocal)) * 2.0 + explodeLerp * 2.95;
 
-    // Camera orbit interpolation
     var seg = Math.min(STAGES.length - 2, Math.floor(currentP * (STAGES.length - 1)));
     var segT = currentP * (STAGES.length - 1) - seg;
-    var cA = STAGES[seg].cam;
-    var cB = STAGES[seg + 1].cam;
+    var cA = STAGES[seg].cam, cB = STAGES[seg + 1].cam;
     var az = cA.az + (cB.az - cA.az) * segT + userAz;
     var el = cA.el + (cB.el - cA.el) * segT + userEl;
     var dist = (cA.dist + (cB.dist - cA.dist) * segT) + explodeLerp * 2.6;
