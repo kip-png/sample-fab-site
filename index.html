@@ -3,176 +3,163 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d0f12" />
-  <title>Redstone Custom Metalworks | CNC Plasma, TIG Welding &amp; Fabrication, Huntsville AL</title>
-  <meta name="description" content="Sample scroll-driven website for a fictitious Huntsville custom metal fabrication shop: photographic scroll journey, instant ballpark job estimator, and human-approved shop-desk quote workflow." />
-  <link rel="stylesheet" href="assets/engine/scrollcraft.css" />
+  <meta name="theme-color" content="#090b0f" />
+  <title>Redstone Custom Metalworks | 3D CNC Plasma, Press Brake &amp; TIG Fabrication, Huntsville AL</title>
+  <meta name="description" content="Interactive 3D scroll-fabricating showcase for a fictitious Huntsville custom metal fabrication shop: raw steel plate to CNC cut, 175-ton brake fold, TIG weld, and matte-black powder coat." />
   <style>
     :root {
-      --sc-canvas: #0d0f12;
-      --sc-surface: #151920;
-      --sc-ink: #f3f1ec;
-      --sc-ink-soft: #a4adb9;
-      --sc-accent: #e59326;
-      --sc-accent-ink: #0d0f12;
-      --sc-font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
-      --sc-font-text: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --bg: #090b0f;
+      --surface: #12161e;
+      --ink: #f3f1ec;
+      --soft: #9aa5b5;
+      --dim: #667386;
+      --amber: #e59326;
+      --amber-bright: #f5ad42;
+      --ink-dark: #090b0f;
       --line: rgba(243, 241, 236, 0.14);
       --line-strong: rgba(243, 241, 236, 0.28);
       --edge: clamp(20px, 5vw, 68px);
       --wrap: 1260px;
+      --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; background: var(--sc-canvas); color: var(--sc-ink); font-family: var(--sc-font-text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); overflow-x: clip; -webkit-font-smoothing: antialiased; }
     h1, h2, h3, p { margin: 0; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; cursor: pointer; }
-    img { display: block; max-width: 100%; }
+
+    .sample-bar {
+      background: #050608; border-bottom: 1px solid var(--line);
+      font-size: 12.5px; color: var(--soft);
+    }
+    .sample-bar .wrap {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 20px; padding-block: 7px;
+    }
+    .sample-bar strong { color: var(--amber-bright); text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; }
+    .sample-bar a { color: var(--ink); text-decoration: underline; }
 
     .rm-bar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      position: sticky; top: 0; z-index: 60;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 16px var(--edge);
-      background: rgba(13, 15, 18, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      height: 74px; padding: 0 var(--edge);
+      background: rgba(9, 11, 15, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
     .rm-brand { display: inline-flex; align-items: center; gap: 11px; }
     .rm-mark {
-      width: 32px; height: 32px; border-radius: 6px; background: var(--sc-accent); color: var(--sc-accent-ink);
-      display: grid; place-items: center; font: 700 13px/1 var(--mono);
+      width: 34px; height: 34px; border-radius: 7px; background: var(--amber); color: var(--ink-dark);
+      display: grid; place-items: center; font: 800 13px/1 var(--mono);
     }
-    .rm-brand b { display: block; font-size: 15.5px; letter-spacing: -0.01em; line-height: 1.1; }
-    .rm-brand small { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sc-ink-soft); }
-    .rm-nav { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color: var(--sc-ink-soft); }
-    .rm-nav a:hover { color: var(--sc-ink); }
+    .rm-brand b { display: block; font-size: 16px; letter-spacing: -0.01em; line-height: 1.1; }
+    .rm-brand small { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber-bright); margin-top: 2px; }
+    .rm-nav {
+      display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
+    }
+    .rm-nav a { padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--soft); }
+    .rm-nav a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
     .rm-btn {
-      display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 18px;
-      border-radius: 6px; border: 1px solid transparent; font-size: 14px; font-weight: 700; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 20px;
+      border-radius: 999px; border: 1px solid transparent; font-size: 14px; font-weight: 700; white-space: nowrap;
       transition: background 0.15s ease, transform 0.15s ease;
     }
-    .rm-btn--solid { background: var(--sc-accent); color: var(--sc-accent-ink); }
-    .rm-btn--solid:hover { background: #f2a43b; }
+    .rm-btn--solid { background: var(--amber); color: var(--ink-dark); }
+    .rm-btn--solid:hover { background: var(--amber-bright); }
+    .rm-btn--ghost { background: rgba(18, 22, 30, 0.8); color: var(--ink); border-color: var(--line-strong); }
+    .rm-btn--ghost:hover { border-color: var(--amber); }
 
-    .rm-photo {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      transform: scale(calc(1.02 + var(--sc-p, 0) * 0.08));
-      will-change: transform;
+    .fa-runway { position: relative; height: 520vh; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .fa-sticky { position: sticky; top: 74px; height: calc(100vh - 74px); height: calc(100dvh - 74px); overflow: hidden; }
+    #fab-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+    #fab-canvas:active { cursor: grabbing; }
+    .fa-bar-track { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(243, 241, 236, 0.08); z-index: 6; }
+    .fa-bar-fill { width: 100%; height: 100%; background: var(--amber); transform-origin: left center; transform: scaleX(0); }
+
+    .fa-hud-top {
+      position: absolute; top: 18px; left: var(--edge); right: var(--edge); z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; pointer-events: none;
     }
-    .rm-photo--wipe {
-      position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+    .fa-hud-top > * { pointer-events: auto; }
+    .fa-pill {
+      padding: 7px 14px; border-radius: 999px; font: 700 12.5px/1 var(--mono); letter-spacing: 0.12em;
+      color: var(--amber-bright); background: rgba(9, 11, 15, 0.84); border: 1px solid var(--line-strong);
+      backdrop-filter: blur(12px);
     }
-    .rm-photo--wipe img {
-      width: 100%; height: 100%; object-fit: cover;
+    .fa-toggle {
+      padding: 9px 18px; border-radius: 999px; font: 700 13.5px/1 var(--font);
+      color: var(--ink); background: rgba(18, 22, 30, 0.88); border: 1px solid var(--amber);
+      backdrop-filter: blur(12px); transition: background 0.15s ease, color 0.15s ease;
+    }
+    .fa-toggle:hover, .fa-toggle[aria-pressed="true"] { background: var(--amber); color: var(--ink-dark); }
+
+    .fa-card {
+      position: absolute; left: var(--edge); bottom: clamp(22px, 4.5vh, 42px); z-index: 5;
+      width: min(470px, calc(100vw - var(--edge) * 2));
+      padding: 24px 26px; border-radius: 16px;
+      background: rgba(9, 11, 15, 0.86); border: 1px solid var(--line-strong);
+      backdrop-filter: blur(16px); box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
+    }
+    .fa-spec { font: 700 11.5px/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber-bright); margin-bottom: 10px; }
+    .fa-title { font-size: clamp(24px, 2.3vw, 34px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .fa-body { font-size: 15px; color: #c4cedb; line-height: 1.5; margin-bottom: 18px; }
+    .fa-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .fa-rail {
+      position: absolute; right: clamp(14px, 2.5vw, 32px); top: 50%; transform: translateY(-50%); z-index: 5;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .fa-rail button {
+      display: flex; align-items: center; gap: 9px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(9, 11, 15, 0.8); border: 1px solid var(--line); color: var(--soft);
+      font-size: 12.5px; backdrop-filter: blur(10px); text-align: left;
+    }
+    .fa-rail button span { font-family: var(--mono); font-weight: 700; color: var(--amber-bright); }
+    .fa-rail button b { font-weight: 600; }
+    .fa-rail button[aria-current="step"] { background: var(--amber); border-color: var(--amber); color: var(--ink-dark); }
+    .fa-rail button[aria-current="step"] span { color: var(--ink-dark); }
+
+    .fa-drag-hint {
+      position: absolute; right: var(--edge); bottom: 18px; z-index: 5;
+      font: 600 11.5px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim);
     }
 
-    .rm-scrim-bl {
-      position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(12deg, rgba(10, 12, 15, 0.88) 0%, rgba(10, 12, 15, 0.42) 38%, transparent 68%);
-    }
-    .rm-scrim-left {
-      position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(90deg, rgba(10, 12, 15, 0.90) 0%, rgba(10, 12, 15, 0.46) 44%, transparent 74%);
-    }
-
-    .rm-copy {
-      position: absolute; left: var(--edge); bottom: clamp(44px, 8vh, 88px); z-index: 5;
-      max-width: min(640px, 88vw);
-    }
-    .rm-copy--mid {
-      bottom: auto; top: 50%; transform: translateY(-50%);
-    }
-    .rm-kicker {
-      font: 700 12px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--sc-accent); margin-bottom: 14px;
-    }
-    .rm-h1 {
-      font-size: clamp(42px, 6vw, 84px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02;
-      color: var(--sc-ink);
-    }
-    .rm-h2 {
-      font-size: clamp(32px, 4.4vw, 62px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.06;
-      color: var(--sc-ink);
-    }
-    .rm-sub {
-      margin-top: 16px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; color: #d0d6df; max-width: 48ch;
-    }
-
-    .rm-pan-stage {
-      display: flex; align-items: center; background: #101318;
-      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    }
-    .rm-rail {
-      display: flex; align-items: stretch; gap: 24px;
-      padding: 0 var(--edge);
-      width: max-content;
-    }
-    .rm-rail-intro {
-      width: clamp(320px, 34vw, 440px); flex: none;
-      display: flex; flex-direction: column; justify-content: center; padding-right: 20px;
-    }
-    .rm-bay {
-      width: clamp(320px, 30vw, 400px); flex: none;
-      padding: 28px; border-radius: 12px;
-      background: var(--sc-surface); border: 1px solid var(--line);
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .rm-bay-spec {
-      margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line);
-      font: 600 12.5px/1.4 var(--mono); color: var(--sc-accent);
-    }
-    .rm-bay h3 { font-size: 24px; letter-spacing: -0.02em; }
-    .rm-bay p { color: var(--sc-ink-soft); font-size: 15.5px; line-height: 1.55; }
-
-    .rm-flow {
-      padding: clamp(56px, 7vw, 96px) 0;
-      background: #0d0f12;
-      border-top: 1px solid var(--line);
-    }
-    .rm-wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--edge); }
+    .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--edge); }
+    .rm-flow { padding: clamp(64px, 8vw, 104px) 0; background: #0c0f15; }
+    .rm-kicker { font: 700 12px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber-bright); margin-bottom: 12px; }
+    .rm-h2 { font-size: clamp(28px, 3.8vw, 48px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.06; }
     .rm-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: 22px; margin-top: 32px; }
-    .rm-panel {
-      padding: clamp(22px, 3vw, 32px); border-radius: 12px;
-      background: var(--sc-surface); border: 1px solid var(--line);
-    }
+    .rm-panel { padding: clamp(22px, 3vw, 32px); border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
     .rm-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .rm-field { display: flex; flex-direction: column; gap: 7px; }
     .rm-field--full { grid-column: 1 / -1; }
     .rm-field label { font-size: 13.5px; font-weight: 600; color: #cfd6e0; }
     .rm-field input, .rm-field select {
-      width: 100%; padding: 11px 13px; border-radius: 6px;
-      background: #0a0c0f; border: 1px solid var(--line-strong); color: var(--sc-ink); font: inherit; font-size: 15px;
+      width: 100%; padding: 11px 13px; border-radius: 8px;
+      background: #090b0f; border: 1px solid var(--line-strong); color: var(--ink); font: inherit; font-size: 15px;
     }
-    .rm-field input[type="range"] { padding: 0; border: 0; background: transparent; accent-color: var(--sc-accent); }
+    .rm-field input[type="range"] { padding: 0; border: 0; background: transparent; accent-color: var(--amber); }
     .rm-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .rm-check {
-      display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 6px;
-      background: #0a0c0f; border: 1px solid var(--line); font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 8px;
+      background: #090b0f; border: 1px solid var(--line); font-size: 14px; cursor: pointer;
     }
-    .rm-check input { width: 16px; height: 16px; accent-color: var(--sc-accent); }
+    .rm-check input { width: 16px; height: 16px; accent-color: var(--amber); }
+    .rm-price { font: 700 clamp(32px, 3.6vw, 46px)/1.05 var(--mono); color: var(--ink); margin: 12px 0; }
+    .rm-price span { color: var(--amber-bright); }
+    .rm-desk { margin-top: 22px; padding: 24px; border-radius: 14px; background: #090b0f; border: 1px solid var(--line-strong); }
+    .rm-desk pre { margin: 14px 0 0; white-space: pre-wrap; font: 400 13.5px/1.6 var(--mono); color: #d8dee8; }
 
-    .rm-price { font: 700 clamp(32px, 3.6vw, 46px)/1.05 var(--mono); color: var(--sc-ink); margin: 12px 0; }
-    .rm-price span { color: var(--sc-accent); }
-    .rm-desk {
-      margin-top: 22px; padding: 24px; border-radius: 12px;
-      background: #0a0c0f; border: 1px solid var(--line-strong);
-    }
-    .rm-desk pre {
-      margin: 14px 0 0; white-space: pre-wrap; font: 400 13.5px/1.6 var(--mono); color: #d8dee8;
-    }
-
-    footer {
-      padding: 36px 0; border-top: 1px solid var(--line); background: #090b0d;
-      font-size: 13.5px; color: var(--sc-ink-soft);
-    }
-    footer .rm-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
-    footer a { color: var(--sc-ink); text-decoration: underline; }
+    footer { padding: 36px 0; border-top: 1px solid var(--line); background: #06080b; font-size: 13.5px; color: var(--soft); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+    footer a { color: var(--ink); text-decoration: underline; }
 
     @media (max-width: 900px) {
-      .rm-nav { display: none; }
+      .rm-nav, .fa-rail, .fa-drag-hint { display: none; }
       .rm-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
@@ -181,99 +168,64 @@
   </style>
 </head>
 <body>
+  <div class="sample-bar">
+    <div class="wrap">
+      <span><strong>Sample Local-Business Site</strong> · Fictitious Huntsville fab shop built by Kip Ragsdale (all numbers stay in your browser).</span>
+      <a href="https://kip-png.github.io">Back to Kip's portfolio ↗</a>
+    </div>
+  </div>
+
   <header class="rm-bar">
-    <a class="rm-brand" href="#top">
+    <a class="rm-brand" href="#fab-assembly">
       <span class="rm-mark">RM</span>
-      <span><b>Redstone Metalworks</b><small>Huntsville, AL · Sample Site</small></span>
+      <span><b>Redstone Metalworks</b><small>Huntsville, Alabama</small></span>
     </a>
     <nav class="rm-nav" aria-label="Primary">
-      <a href="#act-weld">Weld Quality</a>
-      <a href="#act-bays">Shop Bays</a>
+      <a href="#fab-assembly">3D Fabrication</a>
       <a href="#estimator">Job Estimator</a>
-      <a href="https://kip-png.github.io">Portfolio ↗</a>
+      <a href="#desk">Shop Desk Draft</a>
     </nav>
-    <a class="rm-btn rm-btn--solid" href="#estimator">Estimate a Job</a>
+    <a class="rm-btn rm-btn--solid" href="#estimator">Estimate a Job ↗</a>
   </header>
 
-  <main id="top">
-    <section data-sc-act="pin" data-sc-span="2.0" data-sc-drift="#0d0f12">
-      <div data-sc-stage>
-        <img class="rm-photo" src="assets/photos/01-plasma.webp" alt="Industrial CNC plasma table cutting heavy steel plate in Huntsville fabrication bay" />
-        <div class="rm-scrim-bl"></div>
-        <div class="rm-copy" data-sc-cue="0 0.85 0">
-          <p class="rm-kicker">CNC Plasma · TIG Welding · 175-Ton Brake</p>
-          <h1 class="rm-h1" data-sc-kinetic="lines">Raw steel in.<br />Finished parts out.</h1>
-          <p class="rm-sub">
-            Custom plate cutting, structural welding, press-brake forming, and in-house powder coat
-            for North Alabama builders and machine shops.
-          </p>
-        </div>
-      </div>
-    </section>
+  <main>
+    <section class="fa-runway" id="fab-assembly" aria-label="Interactive 3D metal fabrication sequence">
+      <div class="fa-sticky">
+        <canvas id="fab-canvas" aria-label="Interactive 3D steel bracket being plasma cut, bent, TIG welded, and powder coated as you scroll"></canvas>
+        <div class="fa-bar-track" aria-hidden="true"><div class="fa-bar-fill" id="fa-prog"></div></div>
 
-    <section id="act-weld" data-sc-act="pin" data-sc-span="2.2" data-sc-drift="#11141a">
-      <div data-sc-stage>
-        <img class="rm-photo" src="assets/photos/01-plasma.webp" alt="" style="filter: brightness(0.45);" />
-        <figure class="rm-photo--wipe" data-sc-reveal="up" data-sc-reveal-at="0.06 0.48">
-          <img src="assets/photos/02-tig.webp" alt="Precision stacked-dimes stainless TIG weld seam on brushed 304 steel brackets" />
-        </figure>
-        <div class="rm-scrim-left"></div>
-        <div class="rm-copy rm-copy--mid" data-sc-cue="0.28 0.92">
-          <h2 class="rm-h2">Beads you do not<br />have to hide under paint.</h2>
-          <p class="rm-sub">
-            AWS D1.1 structural steel and sanitary 304 stainless TIG welded square, ground clean
-            where prints call for it, and inspected before leaving the table.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="act-bays" data-sc-act="pan" data-sc-span="3.4" data-sc-drift="#101318">
-      <div data-sc-stage class="rm-pan-stage">
-        <div class="rm-rail" data-sc-pan="0.08">
-          <div class="rm-rail-intro">
-            <h2 class="rm-h2">One floor.<br />Four bays.</h2>
-            <p class="rm-sub">No hauling half-finished brackets across town between cutters, welders, and coaters.</p>
+        <div class="fa-hud-top">
+          <span class="fa-pill" id="fa-num">00 / 04</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="fa-toggle" id="fa-light" aria-pressed="false" style="border-color:var(--line-strong)">Shop Light</button>
+            <button type="button" class="fa-toggle" id="fa-explode" aria-pressed="false">Explode Assembly</button>
           </div>
-          <article class="rm-bay">
-            <h3>CNC Plasma Table</h3>
-            <p>High-definition nested cutting directly from your DXF, STEP, or dimensioned shop sketch across mild steel, aluminum, and stainless.</p>
-            <div class="rm-bay-spec">Up to 1" plate · ±0.015" repeatability</div>
-          </article>
-          <article class="rm-bay">
-            <h3>175-Ton Press Brake</h3>
-            <p>Multi-axis CNC backgauge forming for clean, repeatable flanges, equipment guards, and heavy condenser mounting brackets.</p>
-            <div class="rm-bay-spec">10 ft bed · Tight bend radii</div>
-          </article>
-          <article class="rm-bay">
-            <h3>TIG &amp; Structural Weld</h3>
-            <p>Certified structural steel skids, aluminum frames, and food-grade 304 stainless hoppers built square on heavy cast-iron tables.</p>
-            <div class="rm-bay-spec">AWS D1.1 · Mild, 304 SS, 6061 Al</div>
-          </article>
-          <article class="rm-bay">
-            <h3>Blast &amp; Powder Coat</h3>
-            <p>In-house media blasting and industrial matte or textured powder coat so finished parts arrive ready to bolt straight onto the job.</p>
-            <div class="rm-bay-spec">4 to 5 day standard turnaround</div>
-          </article>
         </div>
-      </div>
-    </section>
 
-    <section data-sc-act="pin" data-sc-span="1.9" data-sc-drift="#0d0f12">
-      <div data-sc-stage>
-        <figure class="rm-photo--wipe" data-sc-reveal="iris" data-sc-reveal-at="0.05 0.50">
-          <img src="assets/photos/03-bay.webp" alt="Finished matte-black powder-coated steel brackets lined up on steel table in front of press brake" />
-        </figure>
-        <div class="rm-scrim-bl"></div>
-        <div class="rm-copy" data-sc-cue="0.28">
-          <h2 class="rm-h2">Quoted in minutes.<br />Built on schedule.</h2>
-          <p class="rm-sub">Run a rough shop ballpark below, then inspect the human-approved quote draft our office sees the second a job lands.</p>
-        </div>
+        <aside class="fa-card" aria-live="polite">
+          <p class="fa-spec" id="fa-spec">A36 Hot-Rolled Steel · 1/4" Plate Stock</p>
+          <h1 class="fa-title" id="fa-title">Start with raw 1/4-inch mill plate.</h1>
+          <p class="fa-body" id="fa-body">Every custom bracket, skid, or equipment guard begins as full-sheet A36 mild steel, 6061 aluminum, or 304 stainless loaded onto our CNC slat table.</p>
+          <div class="fa-actions">
+            <a class="rm-btn rm-btn--solid" href="#estimator">Run Instant Ballpark</a>
+            <a class="rm-btn rm-btn--ghost" href="#desk">See Shop-Desk AI Draft</a>
+          </div>
+        </aside>
+
+        <nav class="fa-rail" aria-label="Jump to fabrication stage">
+          <button type="button" data-fa-step="0" aria-current="step"><span>00</span><b>Raw Plate</b></button>
+          <button type="button" data-fa-step="1"><span>01</span><b>Plasma Cut</b></button>
+          <button type="button" data-fa-step="2"><span>02</span><b>Press Brake</b></button>
+          <button type="button" data-fa-step="3"><span>03</span><b>TIG Weld</b></button>
+          <button type="button" data-fa-step="4"><span>04</span><b>Powder Coat</b></button>
+        </nav>
+
+        <span class="fa-drag-hint">Drag 3D view to orbit · Scroll to fabricate</span>
       </div>
     </section>
 
     <section class="rm-flow" id="estimator">
-      <div class="rm-wrap">
+      <div class="wrap">
         <p class="rm-kicker">Interactive Shop Tool</p>
         <h2 class="rm-h2">Instant Ballpark &amp; Shop-Desk Draft</h2>
 
@@ -296,11 +248,11 @@
                 </select>
               </div>
               <div class="rm-field">
-                <label for="f-sqft">Part Area: <strong id="v-sqft" style="color:var(--sc-accent)">4.0</strong> sq ft / part</label>
+                <label for="f-sqft">Part Area: <strong id="v-sqft" style="color:var(--amber-bright)">4.0</strong> sq ft / part</label>
                 <input id="f-sqft" type="range" min="0.5" max="24" step="0.5" value="4" />
               </div>
               <div class="rm-field">
-                <label for="f-qty">Batch Quantity: <strong id="v-qty" style="color:var(--sc-accent)">6</strong> parts</label>
+                <label for="f-qty">Batch Quantity: <strong id="v-qty" style="color:var(--amber-bright)">6</strong> parts</label>
                 <input id="f-qty" type="range" min="1" max="50" step="1" value="6" />
               </div>
               <div class="rm-field rm-field--full">
@@ -326,10 +278,10 @@
           <div class="rm-panel" style="display:flex; flex-direction:column; justify-content:center;">
             <p class="rm-kicker">Estimated Ballpark</p>
             <div class="rm-price" id="out-range">$640<span> to $790</span></div>
-            <p id="out-breakdown" style="font: 500 13px/1.5 var(--mono); color: var(--sc-ink-soft);"></p>
-            <p id="out-lead" style="margin-top: 12px; font-weight: 600; color: var(--sc-ink);"></p>
+            <p id="out-breakdown" style="font: 500 13px/1.5 var(--mono); color: var(--soft);"></p>
+            <p id="out-lead" style="margin-top: 12px; font-weight: 600; color: var(--ink);"></p>
             <div style="margin-top: 22px;">
-              <label class="rm-check" style="border-color: var(--sc-accent);">
+              <label class="rm-check" style="border-color: var(--amber);">
                 <input type="checkbox" id="desk-ok" />
                 <span id="desk-status">Waiting for shop estimator approval</span>
               </label>
@@ -337,7 +289,7 @@
           </div>
         </div>
 
-        <div class="rm-desk">
+        <div class="rm-desk" id="desk">
           <p class="rm-kicker" style="margin-bottom:0;">Shop-Desk Draft (Nothing sends until approved)</p>
           <pre id="desk-preview"></pre>
         </div>
@@ -346,16 +298,15 @@
   </main>
 
   <footer>
-    <div class="rm-wrap">
+    <div class="wrap">
       <span>Sample portfolio website for a fictitious Huntsville fab shop, built by Kip Ragsdale. (256) 555-0194 is fictional.</span>
       <a href="https://kip-png.github.io">Back to kip-png.github.io</a>
     </div>
   </footer>
 
-  <script src="assets/engine/scrollcraft.js"></script>
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/fab-3d.js"></script>
   <script>
-    ScrollCraft.mount(document.body);
-
     (function () {
       var matEl = document.getElementById('f-material');
       var turnEl = document.getElementById('f-turn');
